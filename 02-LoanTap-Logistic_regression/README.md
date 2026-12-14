@@ -52,7 +52,7 @@ Every transformation was designed to retain minority-class (`Charged Off`) recor
    * **Why capping over deletion:** Deleting outlier rows compounds sample loss and disproportionately discards genuine high-risk defaulters in the upper tails of `dti` and `int_rate`.
    * **Zero-inflated protection:** Excluded `pub_rec` and `pub_rec_bankruptcies` from IQR capping because $Q_1 = Q_3 = 0$ would collapse all non-zero derogatory records to zero.
 3. **Skewness Reduction**
-   * Applied $\log(1 + x)$ (`np.log1p`) to all non-negative continuous features with $\vert{}\text{skewness}\vert{} > 0.75$ (such as `revol_bal`, `annual_inc`, `mort_acc`, and `installment`).
+   * Applied $\log(1 + x)$ (`np.log1p`) to all non-negative continuous features with $|\text{skewness}| > 0.75$ (such as `revol_bal`, `annual_inc`, `mort_acc`, and `installment`).
 4. **Domain Feature Engineering**
    * Parsed integer `term` (`36`, `60`) and numeric `emp_length` (`0`–`10`).
    * Extracted `earliest_cr_year` and derived `credit_history_years = issue_year - earliest_cr_year`, then dropped `issue_d` to prevent temporal leakage at origination.
@@ -122,28 +122,3 @@ Operationalize `predict_proba` using both Youden's J and the Optimal F1 cutoffs 
   $$\text{Expected Interest Profit} \times (1 - PD) > \text{LGD} \times \text{EAD} \times PD$$
 * **Ongoing Drift Monitoring:** Track monthly **Population Stability Index (PSI)** across `int_rate`, `dti`, `sub_grade`, and `zip_code`, alongside 30/60/90+ DPD vintage curves.
 * **Champion–Challenger Roadmap:** Retain Logistic Regression as the auditable production **Champion** (clear adverse-action reason codes) while benchmarking **XGBoost / LightGBM + SHAP** as a **Challenger** to capture non-linear interactions (`dti × term`, `revol_util × annual_inc`).
-
----
-
-## 7. Quickstart & Tech Stack
-
-### Setup & Execution
-
-```bash
-# 1. Clone the repository
-git clone [https://github.com/](https://github.com/)<your-username>/loantap-credit-risk-underwriting.git
-cd loantap-credit-risk-underwriting
-
-# 2. Create a virtual environment and install dependencies
-python -m venv venv
-source venv/bin/activate        # On Windows: venv\Scripts\activate
-pip install numpy pandas matplotlib seaborn scipy scikit-learn statsmodels jupyter
-
-# 3. Launch Jupyter Notebook
-jupyter notebook
-```
-
-### Tech Stack
-* **Data Processing & Statistics:** `pandas`, `numpy`, `scipy`, `statsmodels`
-* **Visualization:** `matplotlib`, `seaborn`
-* **Modeling & Evaluation:** `scikit-learn` (`StandardScaler`, `LogisticRegression`, `train_test_split`, `roc_curve`, `precision_recall_curve`, `confusion_matrix`)
