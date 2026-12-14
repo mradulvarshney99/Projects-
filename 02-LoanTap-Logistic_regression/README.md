@@ -85,8 +85,6 @@ Evaluating `predict_proba[:, 1]` across thresholds (`0.20` to `0.60`), Precision
 | **Optimal F1 Cutoff (Selected)** | `~0.30 – 0.40` | Maximizes Precision–Recall F1 balance; materially boosts default Recall while maintaining high Specificity | Best single-cutoff balance between NPA reduction and approval volume |
 | **Youden's J Cutoff** | `~0.18 – 0.22` | Maximizes Sensitivity + Specificity simultaneously; captures the vast majority of defaults | Rejects a larger share of creditworthy borrowers; best used as a **Tier-1 Auto-Approve ceiling** |
 
-*(Update this table with exact 4-decimal scores from your final notebook execution output if deploying or presenting specific run metrics.)*
-
 ---
 
 ## 5. Key Predictors of Default (Standardized Coefficients)
@@ -127,17 +125,7 @@ Operationalize `predict_proba` using both Youden's J and the Optimal F1 cutoffs 
 
 ---
 
-## 7. Repository Structure & Quickstart
-
-```text
-loantap-credit-risk-underwriting/
-├── data/
-│   └── logistic_regression.csv          # Raw LoanTap historical loan dataset
-├── notebooks/
-│   └── loantap_underwriting_eda_and_modeling.ipynb
-├── requirements.txt
-└── README.md
-```
+## 7. Quickstart & Tech Stack
 
 ### Setup & Execution
 
@@ -151,8 +139,8 @@ python -m venv venv
 source venv/bin/activate        # On Windows: venv\Scripts\activate
 pip install numpy pandas matplotlib seaborn scipy scikit-learn statsmodels jupyter
 
-# 3. Launch the notebook
-jupyter notebook notebooks/loantap_underwriting_eda_and_modeling.ipynb
+# 3. Launch Jupyter Notebook
+jupyter notebook
 ```
 
 ### Tech Stack
