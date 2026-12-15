@@ -1,4 +1,15 @@
-# Jamboree Education — Graduate Admissions Probability Prediction
+# Jamboree Education Graduate Admissions Prediction & Counseling Engine
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Statsmodels](https://img.shields.io/badge/Statsmodels-OLS%20Regression-3F51B5)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Ridge%20%7C%20Lasso-F7931E?logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Pipeline-150458?logo=pandas&logoColor=white)
+![Domain](https://img.shields.io/badge/Domain-EdTech%20%26%20Admissions%20Analytics-2E86AB)
+
+An end-to-end statistical modeling and predictive analytics pipeline built for **Jamboree Education's** overseas graduate admissions platform. The project develops a validated, interpretable **OLS Linear Regression** model (benchmarked against **Ridge** and **Lasso**) to estimate an applicant's graduate admission probability ($\text{Chance of Admit} \in [0, 1]$), rigorously tests all five classical linear regression assumptions, and translates standardized feature coefficients into an interactive "What-If" counseling simulator and a deployable three-tier shortlisting framework (*Safe*, *Target*, and *Ambitious*).
+
+---
+
 
 An end-to-end Exploratory Data Analysis (EDA) and Linear Regression case study built to estimate graduate admission chances (`Chance of Admit`) for Indian applicants targeting top international and Ivy League universities.
 
